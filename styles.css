@@ -1,0 +1,240 @@
+:root {
+  --surface: #FAF6EE;
+  --surface-2: #EFE4D2;
+  --on-surface: #2A241D;
+  --accent: #7A2235;
+  --interactive: #36432F;
+  --interactive-text: #FAF6EE;
+  --max-width: 1180px;
+  --font-heading: 'Fraunces', serif;
+  --font-body: 'Jost', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.05;
+  font-weight: 500;
+  margin: 0 0 0.5em;
+}
+
+p { margin: 0 0 1em; }
+
+a { color: inherit; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(250, 246, 238, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(42,36,29,0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.brand-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.main-nav { display: flex; gap: 28px; }
+.main-nav a {
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+.main-nav a:hover { opacity: 1; }
+
+/* Hero */
+.hero {
+  background-size: cover;
+  background-position: center;
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-inner {
+  color: var(--interactive-text);
+  padding-top: 80px;
+  padding-bottom: 72px;
+  max-width: 720px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  margin-bottom: 0.3em;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  max-width: 44ch;
+  opacity: 0.95;
+  margin-bottom: 1.6em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-primary {
+  background: var(--interactive);
+  color: var(--interactive-text);
+}
+
+.btn-buy {
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+/* Sections */
+.section { padding: 72px 0; }
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  text-align: center;
+  margin-bottom: 0.9em;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(42,36,29,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-info h3 {
+  font-size: 1.25rem;
+}
+
+.product-desc {
+  font-size: 14px;
+  opacity: 0.78;
+  flex: 1;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.price {
+  font-weight: 500;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+/* Trust section */
+.trust-section {
+  background: var(--surface-2);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  text-align: center;
+}
+
+.trust-item h3 { font-size: 1.3rem; }
+.trust-item p { font-size: 14px; opacity: 0.8; max-width: 32ch; margin: 0 auto; }
+
+/* About */
+.about-inner {
+  max-width: 68ch;
+  text-align: center;
+}
+.about-inner p { font-size: 1.05rem; opacity: 0.85; }
+
+/* Footer */
+.site-footer {
+  background: var(--on-surface);
+  color: var(--surface);
+  padding: 48px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.footer-inner a { text-decoration: none; opacity: 0.85; }
+.footer-inner a:hover { opacity: 1; }
+.copyright { opacity: 0.6; width: 100%; text-align: center; margin-top: 16px; }
+
+@media (min-width: 640px) {
+  .copyright { width: auto; margin-top: 0; }
+}
+
+@media (max-width: 640px) {
+  .main-nav { gap: 16px; }
+  .hero-inner { padding-top: 56px; padding-bottom: 48px; }
+}
